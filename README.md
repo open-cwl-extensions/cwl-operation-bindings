@@ -20,7 +20,7 @@ label: Convert to uppercase
 doc: Convert text to uppercase letters.
 
 $namespaces:
-  binding: https://open-cwl-extensions.github.io/cwl-operation-bindings/#
+  binding: https://w3id.org/open-cwl-extensions/operation-bindings/#
 
 requirements:
   binding:ECMAScriptModuleWorker:
@@ -47,9 +47,9 @@ The binding describes how the host loads the module and calls its named export. 
 ## Learn more
 
 - [Specification](docs/index.md) — binding semantics, supported values, files and safety.
-- [Documentation website](https://open-cwl-extensions.github.io/cwl-operation-bindings/) — published specification (available once Pages is enabled).
+- [Documentation website](https://w3id.org/open-cwl-extensions/operation-bindings/) — published specification. The [W3ID registration](https://github.com/perma-id/w3id.org/pull/7492) is pending; the GitHub Pages deployment remains available in the meantime.
 - [Examples](docs/examples/) — text and native File examples, plus a small browser demonstration.
-- [Try the browser demo](https://open-cwl-extensions.github.io/cwl-operation-bindings/examples/demo.html) — a direct demonstration of the module-worker contract, not a general CWL runner.
+- [Try the browser demo](https://w3id.org/open-cwl-extensions/operation-bindings/examples/demo.html) — a direct demonstration of the module-worker contract, not a general CWL runner.
 - [CWL specification](https://www.commonwl.org/v1.2/) — the underlying standard.
 - [CWL community](https://www.commonwl.org/community/) — upstream community and discussion.
 

@@ -25,7 +25,7 @@ label: Convert to uppercase
 doc: Convert text to uppercase letters.
 
 $namespaces:
-  binding: https://open-cwl-extensions.github.io/cwl-operation-bindings/#
+  binding: https://w3id.org/open-cwl-extensions/operation-bindings/#
 
 requirements:
   binding:ECMAScriptModuleWorker:
@@ -53,10 +53,10 @@ export function uppercase({ text }) {
 
 The initial binding is **ECMAScriptModuleWorker**, identified by the following experimental namespace and class IRI:
 
-- Namespace: `https://open-cwl-extensions.github.io/cwl-operation-bindings/#`
-- Class: `https://open-cwl-extensions.github.io/cwl-operation-bindings/#ECMAScriptModuleWorker`
+- Namespace: `https://w3id.org/open-cwl-extensions/operation-bindings/#`
+- Class: `https://w3id.org/open-cwl-extensions/operation-bindings/#ECMAScriptModuleWorker`
 
-The prefix `binding` is a recommended local alias, not part of the class identity. The namespace is currently hosted by this project's GitHub Pages site; it is not registered at W3ID. This draft may change. We will consider a versioned permanent identifier (such as W3ID) only after the interface has proved useful in real workflows. The earlier Research Bricks namespace is a different draft identifier, not an alias for this class. Update it explicitly when migrating older examples.
+The prefix `binding` is a recommended local alias, not part of the class identity. The canonical namespace uses W3ID so that the identifier does not depend on the documentation's hosting location. The [W3ID registration](https://github.com/perma-id/w3id.org/pull/7492) has been submitted; until the redirect is live, the documentation remains available through this project's GitHub Pages deployment. The interface is still experimental. Earlier drafts used GitHub Pages namespaces; those are different IRIs, not aliases for this class. Update older CWL documents explicitly when migrating to the W3ID namespace. Incompatible future changes must use distinct class identifiers.
 
 The rest of the document describes the draft execution contract using MUST, SHOULD and MAY in their conventional normative sense.
 
@@ -122,6 +122,6 @@ CWL and [Schema Salad](https://www.commonwl.org/v1.2/SchemaSalad.html) define th
 
 ## Project direction
 
-We intend to evaluate this binding in real Research Bricks workflows, with local files and WebAssembly where useful. Once practical experience establishes the right contract, we can consider a stable namespace, versioned releases and a proposal to the [CWL community](https://www.commonwl.org/community/). Other runtime bindings are deliberately out of scope until there is a concrete need.
+We intend to evaluate this binding in real Research Bricks workflows, with local files and WebAssembly where useful. Once practical experience establishes the right contract, we can consider a stable specification, versioned releases and a proposal to the [CWL community](https://www.commonwl.org/community/). Other runtime bindings are deliberately out of scope until there is a concrete need.
 
 This extension can be used without Agent Skills or Research Bricks. It is not affiliated with or endorsed by the upstream CWL project.

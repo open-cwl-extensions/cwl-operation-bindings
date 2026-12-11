@@ -5,7 +5,7 @@ label: Convert to uppercase
 doc: Convert text to uppercase letters.
 
 $namespaces:
-  binding: https://open-cwl-extensions.github.io/cwl-operation-bindings/#
+  binding: https://w3id.org/open-cwl-extensions/operation-bindings/#
 
 requirements:
   binding:ECMAScriptModuleWorker:
