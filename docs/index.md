@@ -62,7 +62,7 @@ The rest of the document describes the draft execution contract using MUST, SHOU
 
 ### Requirement declaration
 
-This requirement applies to a CWL v1.2 `Operation`. It MUST appear in its `requirements`, not only in `hints`. A host that does not support it MUST reject execution rather than silently ignoring it. A standard CWL engine may reject the unfamiliar requirement during loading or validation.
+This requirement applies to an `Operation` in CWL v1.2 or a later CWL version that retains compatible Operation and requirement-extension semantics. The CWL document MUST be valid under its declared version and applicable extension schemas. The host MUST support that CWL version and the binding. CWL v1.2 is the version used in the current examples and reference checks; compatibility with later versions is conditional, not guaranteed. It MUST appear in its `requirements`, not only in `hints`. A host that does not support it MUST reject execution rather than silently ignoring it. A standard CWL engine may reject the unfamiliar requirement during loading or validation.
 
 | Field | Type | Meaning |
 | --- | --- | --- |
