@@ -2,7 +2,7 @@
 
 Small, experimental execution extensions for [Common Workflow Language (CWL)](https://www.commonwl.org/).
 
-CWL is an open standard for describing tools and workflows. A CWL [Operation](https://www.commonwl.org/v1.2/Workflow.html#Operation) describes what a process receives and returns, without specifying the executable implementation. This project connects Operations to executable code through CWL's existing requirement mechanism.
+CWL is an open standard for describing tools and workflows. A CWL [Operation](https://www.commonwl.org/v1.2/Workflow.html#Operation) describes what a process receives and returns, without specifying the executable implementation. This project connects Operations to executable code through CWL's existing requirement mechanism. The binding is defined for CWL v1.2 and later versions that retain the necessary Operation and extension mechanisms. The examples and reference checks use v1.2; support for a later version depends on the host.
 
 The first binding runs an ECMAScript module in a dedicated browser module worker. The module may use WebAssembly internally. No product-specific SDK is required.
 
