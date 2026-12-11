@@ -22,7 +22,7 @@ test('examples refer to the documented module and export', async () => {
   for (const [file, name] of [['uppercase.cwl', 'uppercase'], ['uppercase-file.cwl', 'uppercaseFile']]) {
     const text = await readFile(new URL('../docs/examples/' + file, import.meta.url), 'utf8');
     assert.match(text, /^class: Operation$/m);
-    assert.ok(text.includes('https://researchbricks.github.io/cwl-operation-bindings/#'));
+    assert.ok(text.includes('https://open-cwl-extensions.github.io/cwl-operation-bindings/#'));
     assert.ok(text.includes('binding:ECMAScriptModuleWorker:'));
     assert.ok(text.includes('module: text.mjs'));
     assert.ok(text.includes('export: ' + name));

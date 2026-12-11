@@ -7,7 +7,7 @@ title: CWL Operation Bindings
 
 **Experimental draft 0.1.** A small, independent extension to [Common Workflow Language (CWL)](https://www.commonwl.org/) for connecting abstract Operations to executable code. Initially developed by Research Bricks; not an official CWL standard.
 
-[Source repository and issues](https://github.com/researchbricks/cwl-operation-bindings) · [CWL user guide](https://www.commonwl.org/user_guide/) · [Browser demonstration](examples/demo.html)
+[Source repository and issues](https://github.com/open-cwl-extensions/cwl-operation-bindings) · [CWL user guide](https://www.commonwl.org/user_guide/) · [Browser demonstration](examples/demo.html)
 
 ## What is CWL?
 
@@ -25,7 +25,7 @@ label: Convert to uppercase
 doc: Convert text to uppercase letters.
 
 $namespaces:
-  binding: https://researchbricks.github.io/cwl-operation-bindings/#
+  binding: https://open-cwl-extensions.github.io/cwl-operation-bindings/#
 
 requirements:
   binding:ECMAScriptModuleWorker:
@@ -53,10 +53,10 @@ export function uppercase({ text }) {
 
 The initial binding is **ECMAScriptModuleWorker**, identified by the following experimental namespace and class IRI:
 
-- Namespace: `https://researchbricks.github.io/cwl-operation-bindings/#`
-- Class: `https://researchbricks.github.io/cwl-operation-bindings/#ECMAScriptModuleWorker`
+- Namespace: `https://open-cwl-extensions.github.io/cwl-operation-bindings/#`
+- Class: `https://open-cwl-extensions.github.io/cwl-operation-bindings/#ECMAScriptModuleWorker`
 
-The prefix `binding` is a recommended local alias, not part of the class identity. The namespace is currently hosted by this project's GitHub Pages site; it is not registered at W3ID. This draft may change. A versioned permanent identifier will be considered once the interface has been tested.
+The prefix `binding` is a recommended local alias, not part of the class identity. The namespace is currently hosted by this project's GitHub Pages site; it is not registered at W3ID. This draft may change. We will consider a versioned permanent identifier (such as W3ID) only after the interface has proved useful in real workflows. The earlier Research Bricks namespace is a different draft identifier, not an alias for this class. Update it explicitly when migrating older examples.
 
 The rest of the document describes the draft execution contract using MUST, SHOULD and MAY in their conventional normative sense.
 

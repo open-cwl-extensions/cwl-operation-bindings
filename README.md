@@ -6,7 +6,7 @@ CWL is an open standard for describing tools and workflows. A CWL [Operation](ht
 
 The first binding runs an ECMAScript module in a dedicated browser module worker. The module may use WebAssembly internally. No product-specific SDK is required.
 
-**Status:** experimental, independently developed and maintained by Research Bricks. This is not an official CWL extension or an approved standard. We intend to test it in real workflows before proposing it to the CWL community.
+**Status:** experimental, independently developed, originally by Research Bricks and now maintained under Open CWL Extensions. This is not an official CWL extension or an approved standard. We intend to test it in real workflows before proposing it to the CWL community.
 
 ## A small example
 
@@ -20,7 +20,7 @@ label: Convert to uppercase
 doc: Convert text to uppercase letters.
 
 $namespaces:
-  binding: https://researchbricks.github.io/cwl-operation-bindings/#
+  binding: https://open-cwl-extensions.github.io/cwl-operation-bindings/#
 
 requirements:
   binding:ECMAScriptModuleWorker:
@@ -47,9 +47,9 @@ The binding describes how the host loads the module and calls its named export. 
 ## Learn more
 
 - [Specification](docs/index.md) — binding semantics, supported values, files and safety.
-- [Documentation website](https://researchbricks.github.io/cwl-operation-bindings/) — published specification (available once Pages is enabled).
+- [Documentation website](https://open-cwl-extensions.github.io/cwl-operation-bindings/) — published specification (available once Pages is enabled).
 - [Examples](docs/examples/) — text and native File examples, plus a small browser demonstration.
-- [Try the browser demo](https://researchbricks.github.io/cwl-operation-bindings/examples/demo.html) — a direct demonstration of the module-worker contract, not a general CWL runner.
+- [Try the browser demo](https://open-cwl-extensions.github.io/cwl-operation-bindings/examples/demo.html) — a direct demonstration of the module-worker contract, not a general CWL runner.
 - [CWL specification](https://www.commonwl.org/v1.2/) — the underlying standard.
 - [CWL community](https://www.commonwl.org/community/) — upstream community and discussion.
 
@@ -67,4 +67,4 @@ These checks exercise the example functions and native File behavior. A generic 
 
 The documentation is published from `docs/` via GitHub Actions. To enable the first deployment, select **GitHub Actions** under the repository's **Settings → Pages → Build and deployment → Source**. The workflow also supports manual dispatch.
 
-Feedback and experiments are welcome via [GitHub issues](https://github.com/researchbricks/cwl-operation-bindings/issues). Licensing and formal governance will be decided before a stable release.
+Feedback and experiments are welcome via [GitHub issues](https://github.com/open-cwl-extensions/cwl-operation-bindings/issues). Licensing and formal governance will be decided before a stable release.

@@ -5,7 +5,7 @@ label: Uppercase a text file
 doc: Read a text file and return a new uppercase text file.
 
 $namespaces:
-  binding: https://researchbricks.github.io/cwl-operation-bindings/#
+  binding: https://open-cwl-extensions.github.io/cwl-operation-bindings/#
 
 requirements:
   binding:ECMAScriptModuleWorker:
