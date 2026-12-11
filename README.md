@@ -1,1 +1,70 @@
-# cwl-operation-bindings
+# CWL Operation Bindings
+
+Small, experimental execution extensions for [Common Workflow Language (CWL)](https://www.commonwl.org/).
+
+CWL is an open standard for describing tools and workflows. A CWL [Operation](https://www.commonwl.org/v1.2/Workflow.html#Operation) describes what a process receives and returns, without specifying the executable implementation. This project connects Operations to executable code through CWL's existing requirement mechanism.
+
+The first binding runs an ECMAScript module in a dedicated browser module worker. The module may use WebAssembly internally. No product-specific SDK is required.
+
+**Status:** experimental, independently developed and maintained by Research Bricks. This is not an official CWL extension or an approved standard. We intend to test it in real workflows before proposing it to the CWL community.
+
+## A small example
+
+`uppercase.cwl`:
+
+```yaml
+cwlVersion: v1.2
+class: Operation
+
+label: Convert to uppercase
+doc: Convert text to uppercase letters.
+
+$namespaces:
+  binding: https://researchbricks.github.io/cwl-operation-bindings/#
+
+requirements:
+  binding:ECMAScriptModuleWorker:
+    module: text.mjs
+    export: uppercase
+
+inputs:
+  text: string
+
+outputs:
+  result: string
+```
+
+`text.mjs`:
+
+```js
+export function uppercase({ text }) {
+  return { result: text.toUpperCase() };
+}
+```
+
+The binding describes how the host loads the module and calls its named export. The input and output contracts remain ordinary CWL.
+
+## Learn more
+
+- [Specification](docs/index.md) — binding semantics, supported values, files and safety.
+- [Documentation website](https://researchbricks.github.io/cwl-operation-bindings/) — published specification (available once Pages is enabled).
+- [Examples](docs/examples/) — text and native File examples, plus a small browser demonstration.
+- [Try the browser demo](https://researchbricks.github.io/cwl-operation-bindings/examples/demo.html) — a direct demonstration of the module-worker contract, not a general CWL runner.
+- [CWL specification](https://www.commonwl.org/v1.2/) — the underlying standard.
+- [CWL community](https://www.commonwl.org/community/) — upstream community and discussion.
+
+This repository is independent of Agent Skills and any particular workflow application. It contains the binding specification and small examples, not a complete CWL execution engine.
+
+## Development
+
+Run the example checks with Node.js 22 or newer:
+
+```sh
+node --test tests/*.test.mjs
+```
+
+These checks exercise the example functions and native File behavior. A generic CWL parser, Schema Salad extension schema and runner conformance suite are future work. A stock CWL runner need not recognize or execute this requirement.
+
+The documentation is published from `docs/` via GitHub Actions. To enable the first deployment, select **GitHub Actions** under the repository's **Settings → Pages → Build and deployment → Source**. The workflow also supports manual dispatch.
+
+Feedback and experiments are welcome via [GitHub issues](https://github.com/researchbricks/cwl-operation-bindings/issues). Licensing and formal governance will be decided before a stable release.

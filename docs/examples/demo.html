@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Module worker demonstration | CWL Operation Bindings</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { font: 16px/1.6 system-ui, sans-serif; max-width: 46rem; margin: 3rem auto; padding: 0 1.25rem 3rem; color: #17212b; }
+    h1 { line-height: 1.15; font-size: 2rem; }
+    a { color: #075d86; }
+    section { border-top: 1px solid #d5dce1; padding: 1.25rem 0; }
+    label { display: block; font-weight: 600; margin-bottom: .5rem; }
+    textarea { font: inherit; width: 100%; padding: .6rem; }
+    button { font: inherit; cursor: pointer; margin: .75rem 0; padding: .45rem .8rem; }
+    pre { white-space: pre-wrap; overflow-wrap: anywhere; padding: 1rem; background: #f0f3f5; min-height: 3rem; }
+    .note { color: #495762; }
+    @media (prefers-color-scheme: dark) {
+      body { background: #161b22; color: #e6edf3; }
+      a { color: #8bd1ff; } pre { background: #242c36; } .note { color: #bac6d0; }
+    }
+  </style>
+</head>
+<body>
+  <a href="../">← CWL Operation Bindings</a>
+  <h1>Try the module-worker binding</h1>
+  <p>Two small example functions run in a dedicated ECMAScript module worker. No files are uploaded by this demo.</p>
+  <p class="note">This page calls the two fixed examples. It demonstrates native values crossing the worker boundary, not a general CWL parser or runner.</p>
+  <section>
+    <h2>1. Text</h2>
+    <p><a href="uppercase.cwl">View the CWL Operation</a></p>
+    <label for="text">Input text</label>
+    <textarea id="text" rows="3">Hello, CWL!</textarea>
+    <button id="run-text">Run in worker</button>
+    <pre id="text-result" aria-live="polite"></pre>
+  </section>
+  <section>
+    <h2>2. File</h2>
+    <p><a href="uppercase-file.cwl">View the CWL Operation</a>. Choose a small UTF-8 text file.</p>
+    <label for="file">Input file</label>
+    <input id="file" type="file" accept=".txt,text/plain">
+    <br>
+    <button id="run-file">Run in worker</button>
+    <p id="file-status" aria-live="polite"></p>
+    <a id="download" hidden>Download the resulting file</a>
+  </section>
+  <p><a href="text.mjs">Module source</a> · <a href="worker.mjs">Worker source</a></p>
+  <script type="module" src="demo.mjs"></script>
+</body>
+</html>
